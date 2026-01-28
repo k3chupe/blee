@@ -1,0 +1,23 @@
+import time
+import psutil
+from gpiozero import CPUTemperature
+
+# Inicjalizacja czujnika temperatury
+cpu = CPUTemperature()
+
+print("Monitorowanie CPU (Naciśnij Ctrl+C, aby zakończyć)")
+print("-" * 40)
+
+try:
+    while True:
+        # Odczyt temperatury
+        temp = cpu.temperature
+        
+        # Odczyt użycia CPU (interwał 1 sekunda blokuje pętlę na ten czas)
+        usage = psutil.cpu_percent(interval=1)
+        
+        # Wyświetlenie w terminalu
+        print(f"Temperatura: {temp:.1f}°C  |  Użycie CPU: {usage}%")
+
+except KeyboardInterrupt:
+    print("\nZakończono program.")
